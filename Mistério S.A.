@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquivo de Mistérios - Scooby-Doo</title>
+    <style>
+        /* Variáveis de Cores - Tema Marrom Clássico do Scooby com Detalhes da Mystery Machine */
+        :root {
+            --bg-principal: #3a2216;    /* Marrom escuro da pelagem do Scooby */
+            --bg-card: #4e3224;         /* Marrom médio para os blocos */
+            --bg-interno: #2b180f;      /* Marrom bem escuro para contrastes */
+            --accent-orange: #ff9100;   /* Laranja clássico da coleira/logo */
+            --accent-green: #00e676;    /* Verde turquesa da van */
+            --accent-blue: #00b0ff;     /* Azul complementar */
+            --text-light: #f5ece3;      /* Texto claro creme */
+            --text-muted: #cdbcae;      /* Texto secundário areia */
+        }
+
+        /* Reset Básico */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-principal);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* --- ANIMAÇÕES --- */
+        @keyframes surgimentoCard {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes feedbackAcerto {
+            0% { transform: scale(1); box-shadow: 0 0 5px var(--accent-green); }
+            50% { transform: scale(1.02); box-shadow: 0 0 25px var(--accent-green); }
+            100% { transform: scale(1); box-shadow: 0 0 5px var(--accent-green); }
+        }
+
+        @keyframes feedbackErro {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        /* --- CABEÇALHO --- */
+        header {
+            background: linear-gradient(180deg, #24140c 0%, var(--bg-principal) 100%);
+            border-bottom: 4px solid var(--accent-orange);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .header-container h1 {
+            font-size: 3rem;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 4px 4px 0px #000;
+            margin-bottom: 10px;
+        }
+
+        .header-container p {
+            font-size: 1.2rem;
+            color: var(--accent-green);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* --- LAYOUT DA PÁGINA --- */
+        .main-layout {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: table;
+            width: 100%;
+        }
+
+        .content-section {
+            display: table-cell;
+            width: 70%;
+            padding-right: 30px;
+            vertical-align: top;
+        }
+
+        .sidebar-section {
+            display: table-cell;
+            width: 30%;
+            vertical-align: top;
+        }
+
+        /* --- TÓPICOS DE RESUMO --- */
+        .resumo-topic {
+            background-color: var(--bg-card);
+            border: 2px solid #5d3d2c;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+            animation: surgimentoCard 0.8s ease-out;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .resumo-topic:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+        }
+
+        .topic-image {
+            width: 100%;
+            height: 280px;
+            background-color: var(--bg-interno);
+            position: relative;
+        }
+
+        .topic-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+            transition: opacity 0.3s;
+        }
+
+        .resumo-topic:hover .topic-image img {
+            opacity: 1;
+        }
+
+        .topic-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent-orange);
+            color: #110905;
+            padding: 5px 12px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .topic-body {
+            padding: 25px;
+        }
+
+        .topic-body h2 {
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 10px;
+        }
+
+        .topic-body p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .topic-body strong {
+            color: var(--accent-green);
+        }
+
+        /* --- CENTRAL INTERATIVA DE PERGUNTAS --- */
+        .quiz-container {
+            background-color: var(--bg-card);
+            border: 3px solid var(--accent-blue);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+            animation: surgimentoCard 1s ease-out;
+        }
+
+        .quiz-container h2 {
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 1.4rem;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--bg-interno);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .pergunta-texto {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .opcoes-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .opcao-button {
+            background-color: var(--bg-interno);
+            color: var(--text-light);
+            border: 2px solid #5d3d2c;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .opcao-button:hover:not(:disabled) {
+            background-color: #3a2216;
+            border-color: var(--accent-blue);
+            transform: translateX(6px);
+        }
+
+        /* Estados do Quiz controlados por JavaScript */
+        .opcao-button.correto {
+            background-color: #2e7d32 !important;
+            border-color: var(--accent-green) !important;
+            animation: feedbackAcerto 0.5s ease-in-out;
+        }
+
+        .opcao-button.errado {
+            background-color: #c62828 !important;
+            border-color: #ff5252 !important;
+            animation: feedbackErro 0.4s linear;
+        }
+
+        #feedback-mensagem {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            min-height: 30px;
+        }
+
+        /* --- SIDEBAR WIDGETS --- */
+        .widget-box {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-top: 4px solid var(--accent-green);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .widget-box h3 {
+            color: var(--accent-orange);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .widget-box p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #24140c;
+            color: var(--text-muted);
+            border-top: 3px solid var(--bg-card);
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 900px) {
+            .content-section, .sidebar-section {
+                display: block;
+                width: 100%;
+                padding-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1>Mistério S.A.</h1>
+            <p>Resumos de Personagens & Testes de Campo feitos por VIC</p>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        
+        <main class="content-section">
+
+            <article class="resumo-topic">
+                <div class="topic-image">
+                    <span class="topic-badge">Líder dos Lanches</span>
+                    <img src="https://i0.wp.com/www.pretessencias.com.br/wp-content/uploads/2026/06/Capa-Pretessencias-28-2.jpg?fit=768%2C433&ssl=1" alt="Cão Dogue Alemão representando Scooby">
+                </div>
+                <div class="topic-body">
+                    <h2>Tópico 1: Scoobert "Scooby" Doo</h2>
+                    <p>
+                        O simpático e assustado Dogue Alemão marrom com manchas pretas é a verdadeira estrela e mascote do grupo. <strong>Scooby-Doo</strong> possui a rara habilidade de falar algumas palavras (geralmente adicionando a letra "R" no início delas). 
+                    </p>
+                    <p>
+                        Apesar de seu porte físico imponente, ele sofre de um pavor incapacitante de fantasmas, monstros e qualquer ambiente escuro. Ele e seu dono, Salsicha, compartilham uma conexão baseada no companheirismo e no apetite insaciável, sendo facilmente subornados com deliciosos <em>Biscoitos Scooby</em> para servirem de isca nas armadilhas.
+                    </p>
+                </div>
+            </article>
+
+            <article class="resumo-topic">
+                <div class="topic-image">
+                    <span class="topic-badge">O Cúmplice</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHQEzv92By-OMz9qAqOPiaCwY6bVw6JSu-za_sJuzDSNiQItiU732LA1aa&s=10" alt="Cão e dono representando amizade">
+                </div>
+                <div class="topic-body">
+                    <h2>Tópico 2: Norville "Salsicha" Rogers</h2>
+                    <p>
+                        O melhor amigo de Scooby e o membro mais magro da equipe. <strong>Salsicha</strong> é conhecido por seu jargão clássico "Salsicha, meu filho!" e por sua incrível habilidade de correr em alta velocidade sempre que se depara com uma ameaça paranormal.
+                    </p>
+                    <p>
+                        Ele prefere a segurança da cozinha da <em>Máquina de Mistérios</em> a explorar castelos mal-assombrados. Curiosamente, seu medo constante desenvolveu nele e em Scooby uma agilidade impecável para escapar de situações perigosas, frequentemente quebrando a lógica física do cenário durante as perseguições.
+                    </p>
+                </div>
+            </article>
+
+            <article class="resumo-topic">
+                <div class="topic-image">
+                    <span class="topic-badge">A Mente Técnica</span>
+                    <img src="https://i.redd.it/a-pup-named-scooby-doo-first-aired-september-10-1988-v0-wl8o4alq26da1.jpg?width=1112&format=pjpg&auto=webp&s=2bdd434efe0053f16b46f413f939251ef28d99a5" alt="Livros e investigação">
+                </div>
+                <div class="topic-body">
+                    <h2>Tópico 3: O Núcleo Investigativo</h2>
+                    <p>
+                        Enquanto a dupla dinâmica foge, o restante da equipe executa o trabalho metodológico. <strong>Velma Dinkley</strong> é o cérebro incomparável, capaz de traduzir pergaminhos antigos, analisar pistas químicas e deduzir a identidade do culpado. 
+                    </p>
+                    <p>
+                        <strong>Fred Jones</strong> atua como o líder estratégico, focado em dirigir a van e criar engenhosas (e às vezes mirabolantes) armadilhas de cordas e roldanas. <strong>Daphne Blake</strong> traz a intuição prática, frequentemente encontrando portas escondidas ou chaves secretas enquanto cuida do visual do grupo.
+                    </p>
+                </div>
+            </article>
+
+            <section class="quiz-container">
+                <h2>🔬 Central de Solução de Casos</h2>
+                <p style="color: var(--text-muted); margin-bottom: 15px;">Use os tópicos de resumo acima para responder às perguntas e coletar Biscoitos Scooby!</p>
+                
+                <div class="quiz-nav">
+                    <span id="quiz-progresso">Pergunta: 1 de 3</span>
+                    <span id="quiz-placar">Lanches Coletados: 0</span>
+                </div>
+
+                <div class="pergunta-texto" id="quiz-pergunta">
+                    </div>
+
+                <div class="opcoes-lista" id="quiz-opcoes">
+                    </div>
+
+                <div id="feedback-mensagem"></div>
+            </section>
+
+        </main>
+
+        <aside class="sidebar-section">
+            <div class="widget-box">
+                <h3>Nota de Velma</h3>
+                <p>"Não existem fantasmas de verdade. Por trás de cada máscara assustadora há sempre um segredo mercantil ou um plano imobiliário fraudulento!"</p>
+            </div>
+            <div class="widget-box">
+                <h3>Status da Van</h3>
+                <p><strong>Máquina de Mistérios:</strong> Tanque cheio, motor regulado por Fred e equipada com lanternas extras e lentes de aumento.</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mistério S.A. Desenvolvido no VS Code com a ajuda de <span>Biscoitos Scooby</span>.</p>
+    </footer>
+
+    <script>
+        // Perguntas baseadas estritamente nos tópicos informados
+        const perguntasDados = [
+            {
+                pergunta: "Qual é o principal artifício usado para convencer Scooby-Doo a servir de isca?",
+                opcoes: ["Uma nova coleira azul", "Biscoitos Scooby", "Um brinquedo de borracha", "Um prato de salada"],
+                correta: 1
+            },
+            {
+                pergunta: "Quem é o membro do grupo responsável por analisar pistas químicas e traduzir pergaminhos?",
+                opcoes: ["Fred", "Salsicha", "Daphne", "Velma Dinkley"],
+                correta: 3
+            },
+            {
+                pergunta: "Qual letra o cão Scooby-Doo costuma adicionar no início de suas palavras faladas?",
+                opcoes: ["Letra S", "Letra M", "Letra R", "Letra X"],
+                correta: 2
+            }
+        ];
+
+        let perguntaAtualIdx = 0;
+        let pontuacaoLanches = 0;
+
+        function renderizarPergunta() {
+            // Limpar feedbacks visuais e de texto anteriores
+            document.getElementById("feedback-mensagem").innerText = "";
+            
+            const itemAtual = perguntasDados[perguntaAtualIdx];
+            
+            // Atualizar contadores
+            document.getElementById("quiz-progresso").innerText = `Pergunta: ${perguntaAtualIdx + 1} de ${perguntasDados.length}`;
+            document.getElementById("quiz-pergunta").innerText = itemAtual.pergunta;
+            
+            const areaOpcoes = document.getElementById("quiz-opcoes");
+            areaOpcoes.innerHTML = ""; // Limpa os botões antigos
+            
+            // Gerar novos botões com tratadores de evento
+            itemAtual.opcoes.forEach((textoOpcao, indice) => {
+                const botao = document.createElement("button");
+                botao.classList.add("opcao-button");
+                botao.innerText = textoOpcao;
+                botao.onclick = () => validarEscolha(botao, indice);
+                areaOpcoes.appendChild(botao);
+            });
+        }
+
+        function validarEscolha(botaoClicado, indiceEscolhido) {
+            const respostaCorretaIdx = perguntasDados[perguntaAtualIdx].correta;
+            const todosBotoes = document.querySelectorAll(".opcao-button");
+            const feedbackElemento = document.getElementById("feedback-mensagem");
+
+            // Bloqueia cliques adicionais
+            todosBotoes.forEach(b => b.disabled = true);
+
+            if (indiceEscolhido === respostaCorretaIdx) {
+                // Se acertou: adiciona classe de sucesso (brilho verde) e pontos
+                botaoClicado.classList.add("correto");
+                pontuacaoLanches += 5;
+                document.getElementById("quiz-placar").innerText = `Lanches Coletados: ${pontuacaoLanches}`;
+                feedbackElemento.innerText = "🎉 Muito bem! Você encontrou uma pista real e ganhou Biscoitos Scooby!";
+                feedbackElemento.style.color = "var(--accent-green)";
+            } else {
+                // Se errou: adiciona classe de erro (tremer) e revela a correta piscando verde
+                botaoClicado.classList.add("errado");
+                feedbackElemento.innerText = "❌ Pista falsa! O monstro te pegou de surpresa. Releia o resumo!";
+                feedbackElemento.style.color = "#ff5252";
+                
+                // Exibe qual era a correta para fixação
+                todosBotoes[respostaCorretaIdx].classList.add("correto");
+            }
+
+            // Aguarda 2.5 segundos para transicionar
+            setTimeout(() => {
+                perguntaAtualIdx++;
+                if (perguntaAtualIdx < perguntasDados.length) {
+                    renderizarPergunta();
+                } else {
+                    finalizarCaso();
+                }
+            }, 2500);
+        }
+
+        function finalizarCaso() {
+            document.getElementById("quiz-pergunta").innerText = "💼 Mistério Solucionado!";
+            const areaOpcoes = document.getElementById("quiz-opcoes");
+            
+            let vereditoFinal = "";
+            if (pontuacaoLanches === 15) {
+                vereditoFinal = "Perfeito! Você trabalhou como a Velma e desmascarou o vilão sem errar nada!";
+            } else if (pontuacaoLanches > 0) {
+                vereditoFinal = "Bom trabalho! O monstro foi capturado, mas você quase caiu em algumas armadilhas.";
+            } else {
+                vereditoFinal = "Você e o Salsicha fugiram correndo antes do caso acabar! Tente novamente.";
+            }
+
+            areaOpcoes.innerHTML = `
+                <div style="background-color: var(--bg-interno); padding: 20px; border-radius: 8px; text-align: center; border: 1px dashed var(--accent-orange)">
+                    <p style="font-size: 1.3rem; margin-bottom: 10px; color: var(--accent-orange);">Total de Biscoitos Ganhos: ${pontuacaoLanches}</p>
+                    <p style="color: var(--text-muted); font-size: 1rem;">${vereditoFinal}</p>
+                    <button class="opcao-button" style="margin-top: 20px; text-align: center; display: inline-block; width: auto;" onclick="recomecarQuiz()">Investigar Novamente</button>
+                </div>
+            `;
+            document.getElementById("feedback-mensagem").innerText = "";
+        }
+
+        function recomecarQuiz() {
+            perguntaAtualIdx = 0;
+            pontuacaoLanches = 0;
+            document.getElementById("quiz-placar").innerText = `Lanches Coletados: ${pontuacaoLanches}`;
+            renderizarPergunta();
+        }
+
+        // Inicia o Quiz automaticamente
+        window.onload = renderizarPergunta;
+    </script>
+</body>
+</html>
